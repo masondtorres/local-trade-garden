@@ -10,22 +10,33 @@ let local: Snapshot = { revision: "0", state: emptyStore() };
 function config() {
   const url = process.env.LTG_SUPABASE_URL;
   const key = process.env.LTG_SUPABASE_SERVICE_ROLE_KEY;
-  if (!url && !key) return null;
-  if (!url || !key || !/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url))
+  const previewToken = process.env.LTG_STORE_PREVIEW_TOKEN;
+  if (!url && !key && !previewToken) return null;
+  if (previewToken && (!/^[a-f0-9]{64}$/.test(previewToken) || process.env.VERCEL_ENV !== "preview")) throw new Error("Marketplace preview credentials are misconfigured.");
+  if (!url || (!key && !previewToken) || !/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url))
     throw new Error("Marketplace storage is misconfigured.");
   if (process.env.NODE_ENV === "production" && (process.env.AUTH_SECRET?.length ?? 0) < 32)
     throw new Error("Marketplace authentication is misconfigured.");
-  return { url: url.replace(/\/$/, ""), key };
+  return { url: url.replace(/\/$/, ""), key, previewToken };
 }
 
 async function rpc<T>(cfg: NonNullable<ReturnType<typeof config>>, name: string, body: object): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(cfg.url + "/rest/v1/rpc/" + name, {
+    if (cfg.previewToken) {
+      res = await fetch(cfg.url + "/functions/v1/marketplace-store-preview", {
+        method: "POST", cache: "no-store", signal: AbortSignal.timeout(7000),
+        headers: { "Content-Type": "application/json", "x-ltg-store-token": cfg.previewToken },
+        body: JSON.stringify({op: name, args: body}),
+      });
+    } else {
+      if (!cfg.key) throw new Error("Marketplace storage is misconfigured.");
+      res = await fetch(cfg.url + "/rest/v1/rpc/" + name, {
       method: "POST", cache: "no-store", signal: AbortSignal.timeout(5000),
       headers: { "Content-Type": "application/json", apikey: cfg.key, Authorization: "Bearer " + cfg.key },
       body: JSON.stringify(body),
-    });
+      });
+    }
   } catch {
     throw new Error("Marketplace storage is temporarily unavailable.");
   }
