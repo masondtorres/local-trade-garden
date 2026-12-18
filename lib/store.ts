@@ -13,6 +13,8 @@ function config() {
   if (!url && !key) return null;
   if (!url || !key || !/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url))
     throw new Error("Marketplace storage is misconfigured.");
+  if (process.env.NODE_ENV === "production" && (process.env.AUTH_SECRET?.length ?? 0) < 32)
+    throw new Error("Marketplace authentication is misconfigured.");
   return { url: url.replace(/\/$/, ""), key };
 }
 
