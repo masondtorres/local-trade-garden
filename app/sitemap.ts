@@ -4,6 +4,9 @@ import { CATEGORIES } from "@/lib/catalog";
 import { isPublicListing } from "@/lib/listings";
 import { loadStore } from "@/lib/store";
 
+// Generate from current listings at request time, never during a deploy build.
+export const dynamic = "force-dynamic";
+
 const routes = ["", "/browse", "/how-it-works", "/guidelines", "/safety", "/faq", "/contact", "/pricing", "/terms", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
