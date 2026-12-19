@@ -11,3 +11,4 @@ pnpm-debug.log*
 .vercel/
 .netlify/
 .DS_Store
+*.tsbuildinfo
