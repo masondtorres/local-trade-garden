@@ -11,22 +11,26 @@ function config() {
   const url = process.env.LTG_SUPABASE_URL;
   const key = process.env.LTG_SUPABASE_SERVICE_ROLE_KEY;
   const previewToken = process.env.LTG_STORE_PREVIEW_TOKEN;
-  if (!url && !key && !previewToken) return null;
-  if (previewToken && (key || !/^[a-f0-9]{64}$/.test(previewToken) || process.env.VERCEL_ENV !== "preview")) throw new Error("Marketplace preview credentials are misconfigured.");
-  if (!url || (!key && !previewToken) || !/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url))
+  const productionToken = process.env.LTG_STORE_PRODUCTION_TOKEN;
+  if (!url && !key && !previewToken && !productionToken) return null;
+  if ([key, previewToken, productionToken].filter(Boolean).length !== 1) throw new Error("Marketplace storage must have exactly one access method.");
+  if (previewToken && (!/^[a-f0-9]{64}$/.test(previewToken) || process.env.VERCEL_ENV !== "preview")) throw new Error("Marketplace preview credentials are misconfigured.");
+  if (productionToken && (!/^[a-f0-9]{64}$/.test(productionToken) || process.env.VERCEL_ENV !== "production")) throw new Error("Marketplace production credentials are misconfigured.");
+  if (!url || !/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url))
     throw new Error("Marketplace storage is misconfigured.");
   if (process.env.NODE_ENV === "production" && ((process.env.AUTH_SECRET?.trim().length ?? 0) < 32 || process.env.AUTH_SECRET === "local-trade-garden-dev-secret-change-me"))
     throw new Error("Marketplace authentication is misconfigured.");
-  return { url: url.replace(/\/$/, ""), key, previewToken };
+  return { url: url.replace(/\/$/, ""), key, previewToken, productionToken };
 }
 
 async function rpc<T>(cfg: NonNullable<ReturnType<typeof config>>, name: string, body: object): Promise<T> {
   let res: Response;
   try {
-    if (cfg.previewToken) {
-      res = await fetch(cfg.url + "/functions/v1/marketplace-store-preview", {
+    if (cfg.previewToken || cfg.productionToken) {
+      const gateway = cfg.productionToken ? "marketplace-store" : "marketplace-store-preview";
+      res = await fetch(cfg.url + "/functions/v1/" + gateway, {
         method: "POST", cache: "no-store", signal: AbortSignal.timeout(7000),
-        headers: { "Content-Type": "application/json", "x-ltg-store-token": cfg.previewToken },
+        headers: { "Content-Type": "application/json", "x-ltg-store-token": cfg.productionToken ?? cfg.previewToken ?? "" },
         body: JSON.stringify({op: name, args: body}),
       });
     } else {

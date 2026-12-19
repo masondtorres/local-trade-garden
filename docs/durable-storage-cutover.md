@@ -21,3 +21,7 @@ The existing protected preview proxy references the same Supabase project intend
 The dedicated Local Trade Garden Supabase project already has the `ltg_market_store` migration in provider history (version `20261218015209`). Its private singleton table and RPC access were verified separately. The checked-in SQL originally used a different migration filename timestamp; reconcile provider history rather than applying it again.
 
 A clean start is a separate release path: require Mason's written acceptance of the potential loss of unrecovered old accounts, listings, messages, favorites and reports. This approval does not establish that any old records were recovered, that there were no old records, or that the preservation gate passed. Report such a release as an intentional clean start, and verify the new durable target and a durable-store-compatible rollback independently before enabling writes.
+
+## Production gateway mode
+
+The scoped production gateway uses server-only `LTG_SUPABASE_URL`, `LTG_STORE_PRODUCTION_TOKEN`, and `AUTH_SECRET`. The gateway token must be distinct from preview, accepted only in the production Vercel environment, and must not be combined with the legacy service role or preview token. Read and compare-and-set requests go only to the existing scoped endpoint. No broad service role credential should be installed when this mode is used. Validate rejection of unauthenticated calls, prohibited operations and preview-origin credentials without writing populated live data.

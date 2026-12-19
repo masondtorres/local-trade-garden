@@ -16,7 +16,7 @@ function withEnvironment(config) {
     }
   };
 }
-const storeConfig = { NODE_ENV: "production", VERCEL_ENV: "production", LTG_SUPABASE_URL: undefined, LTG_SUPABASE_SERVICE_ROLE_KEY: undefined, LTG_STORE_PREVIEW_TOKEN: undefined, AUTH_SECRET: undefined };
+const storeConfig = { NODE_ENV: "production", VERCEL_ENV: "production", LTG_SUPABASE_URL: undefined, LTG_SUPABASE_SERVICE_ROLE_KEY: undefined, LTG_STORE_PREVIEW_TOKEN: undefined, LTG_STORE_PRODUCTION_TOKEN: undefined, AUTH_SECRET: undefined };
 const blank = () => ({users:[],listings:[],messages:[],reports:[],events:[],favorites:{}});
 const syntheticSecret = "synthetic-test-session-secret-for-fixtures-only";
 test("session secret fails closed in production and preview", () => {
@@ -70,7 +70,7 @@ test("partial backend states and conflicting credentials are rejected without a 
   try { await assert.rejects(loadStore,/invalid state/); }
   finally { globalThis.fetch=fetchOriginal; restore(); }
   restore = withEnvironment({...storeConfig, VERCEL_ENV:"preview", LTG_STORE_PREVIEW_TOKEN:"a".repeat(64),LTG_SUPABASE_URL:"https://fixture.supabase.co",LTG_SUPABASE_SERVICE_ROLE_KEY:"synthetic-key",AUTH_SECRET:syntheticSecret});
-  try { await assert.rejects(loadStore,/preview credentials/); }
+  try { await assert.rejects(loadStore,/exactly one access method/); }
   finally { restore(); }
 });
 
@@ -84,4 +84,54 @@ test("preview cannot invoke a mutation callback or make a storage request", asyn
     await assert.rejects(() => mutateStore(() => { invoked=true; }), /preview is read-only/);
     assert.equal(invoked,false);
   } finally { globalThis.fetch=fetchOriginal; restore(); }
+});
+
+test("scoped write gateway uses only the correct private production request contract", async () => {
+  const fixtureToken="c".repeat(64);
+  const restore=withEnvironment({...storeConfig,LTG_SUPABASE_URL:"https://fixture.supabase.co",AUTH_SECRET:syntheticSecret,LTG_STORE_PRODUCTION_TOKEN:fixtureToken});
+  const fetchOriginal=globalThis.fetch;
+  let calls=0;
+  globalThis.fetch=async (url,options)=>{
+    calls++;
+    assert.equal(url,"https://fixture.supabase.co/functions/v1/marketplace-store");
+    assert.equal(options.method,"POST");
+    assert.equal(options.headers["x-ltg-store-token"],fixtureToken);
+    assert.ok(!Object.hasOwn(options.headers,"Authorization"));
+    const body=JSON.parse(options.body);
+    if(calls===1){
+      assert.deepEqual(body,{op:"ltg_market_read",args:{}});
+      return Response.json({revision:"7",state:blank()});
+    }
+    assert.equal(body.op,"ltg_market_compare_and_set");
+    assert.equal(body.args.expected_revision,"7");
+    assert.equal(body.args.next_state.events[0].name,"unit-write");
+    return Response.json(true);
+  };
+  try {
+    await mutateStore(s=>s.events.push({name:"unit-write",at:"2026-12-19"}));
+    assert.equal(calls,2);
+  } finally { globalThis.fetch=fetchOriginal; restore(); }
+});
+test("scoped production gateway refuses absent, malformed, wrong-environment and mixed settings",async()=>{
+  const root={...storeConfig,LTG_SUPABASE_URL:"https://fixture.supabase.co",AUTH_SECRET:syntheticSecret};
+  const cases=[
+    [{},/exactly one access method/],
+    [{LTG_STORE_PRODUCTION_TOKEN:"C".repeat(64)},/production credentials/],
+    [{LTG_STORE_PRODUCTION_TOKEN:"c".repeat(63)},/production credentials/],
+    [{LTG_STORE_PRODUCTION_TOKEN:"c".repeat(64),VERCEL_ENV:"preview"},/production credentials/],
+    [{LTG_STORE_PRODUCTION_TOKEN:"c".repeat(64),LTG_STORE_PREVIEW_TOKEN:"d".repeat(64)},/exactly one access method/],
+    [{LTG_STORE_PRODUCTION_TOKEN:"c".repeat(64),LTG_SUPABASE_SERVICE_ROLE_KEY:"fixture"},/exactly one access method/],
+    [{LTG_STORE_PRODUCTION_TOKEN:"c".repeat(64),AUTH_SECRET:undefined},/authentication/],
+  ];
+  const fetchOriginal=globalThis.fetch;
+  let requests=0;
+  globalThis.fetch=async()=>{requests++;throw new Error("Unexpected");};
+  try {
+    for(const [input,error] of cases){
+      const restore=withEnvironment({...root,...input});
+      try { await assert.rejects(loadStore,error); }
+      finally { restore(); }
+    }
+    assert.equal(requests,0);
+  } finally { globalThis.fetch=fetchOriginal; }
 });
