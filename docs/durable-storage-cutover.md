@@ -15,3 +15,9 @@ Existing public production persisted account, listing and message records in per
 ## Existing preview boundary
 
 The existing protected preview proxy references the same Supabase project intended for eventual production. The candidate app blocks writes in Vercel Preview before invoking any store callback, including previews configured with a service key. This does **not** revoke older preview deployments or stop direct access through the existing bridge. Before cutover, either isolate all preview credentials from production storage or retire the edge bridge and its old tokens and verify they cannot mutate the live store. Never test writes through that bridge on the current project; use simulated or positively isolated disposable data.
+
+## Existing schema and clean-start decision
+
+The dedicated Local Trade Garden Supabase project already has the `ltg_market_store` migration in provider history (version `20261218015209`). Its private singleton table and RPC access were verified separately. The checked-in SQL originally used a different migration filename timestamp; reconcile provider history rather than applying it again.
+
+A clean start is a separate release path: require Mason's written acceptance of the potential loss of unrecovered old accounts, listings, messages, favorites and reports. This approval does not establish that any old records were recovered, that there were no old records, or that the preservation gate passed. Report such a release as an intentional clean start, and verify the new durable target and a durable-store-compatible rollback independently before enabling writes.
