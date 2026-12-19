@@ -1,12 +1,13 @@
 import { cookies } from "next/headers";
 import { signValue, unsignValue } from "@/lib/utils";
 import { loadStore } from "@/lib/store";
+import { getSessionSecret } from "@/lib/session-config";
 import type { PublicUser, User } from "@/lib/types";
 
 const COOKIE = "ltg_session";
 
 export function authSecret() {
-  return process.env.AUTH_SECRET || "local-trade-garden-dev-secret-change-me";
+  return getSessionSecret();
 }
 
 export function toPublicUser(user: User): PublicUser {

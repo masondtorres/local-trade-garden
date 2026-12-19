@@ -6,6 +6,9 @@ import { loadStore } from "@/lib/store";
 
 import { homeHref, languages } from "@/lib/locales";
 
+// Use current durable inventory after deployment, while retaining main language entries.
+export const dynamic = "force-dynamic";
+
 const routes = ["", "/browse", "/how-it-works", "/guidelines", "/safety", "/faq", "/contact", "/pricing", "/terms", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

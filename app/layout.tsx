@@ -5,6 +5,9 @@ import { email, serviceArea, siteUrl } from "@/content/site";
 import "./globals.css";
 const display = Libre_Baskerville({ subsets: ["latin"], variable: "--font-display", weight: ["400", "700"] });
 const body = Atkinson_Hyperlegible({ subsets: ["latin"], variable: "--font-body", weight: ["400", "700"] });
+// Listings and account state must be read only at request time.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Local Trade Garden | Grow Local. Trade Local. Eat Local.", template: "%s" },
