@@ -4,9 +4,9 @@ import { CATEGORIES } from "@/lib/catalog";
 import { isPublicListing } from "@/lib/listings";
 import { loadStore } from "@/lib/store";
 
-import { homeHref, languages } from "@/lib/locales";
+import { browseAlternates, browseHref, homeHref, languages } from "@/lib/locales";
 
-const routes = ["", "/browse", "/how-it-works", "/guidelines", "/safety", "/faq", "/contact", "/pricing", "/terms", "/privacy"];
+const routes = ["", "/how-it-works", "/guidelines", "/safety", "/faq", "/contact", "/pricing", "/terms", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const store = await loadStore();
@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...languages.filter(l => l !== "en").map(l => ({ url: `${siteUrl}${homeHref(l)}`, changeFrequency: "weekly" as const, priority: 0.8 })),
+    ...languages.map(l => ({ url: `${siteUrl}${browseHref(l)}`, changeFrequency: "weekly" as const, priority: 0.8, alternates: { languages: Object.fromEntries(Object.entries(browseAlternates).map(([lang, target]) => [lang, `${siteUrl}${target}`])) } })),
     ...routes.map((route) => ({
       url: `${siteUrl}${route}`,
       changeFrequency: "weekly" as const,

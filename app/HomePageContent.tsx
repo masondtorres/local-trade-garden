@@ -8,7 +8,7 @@ import { isPublicListing } from "@/lib/listings";
 import { loadStore } from "@/lib/store";
 import { siteUrl } from "@/content/site";
 
-import { browseHref, copy, type Locale } from "@/lib/locales";
+import { browseHref, copy, pilotSearch, type Locale } from "@/lib/locales";
 
 export async function HomePageContent({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -23,6 +23,12 @@ export async function HomePageContent({ locale }: { locale: Locale }) {
           <h1 className="font-display mt-3 text-4xl font-bold leading-tight sm:text-5xl">{t.title}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-muted">{t.intro}</p>
           <div className="mt-8 text-left"><SearchPanel compact locale={locale} /></div>
+          <div className="mt-4 text-sm text-muted">
+            <p>{pilotSearch[locale].intro}</p>
+            <nav aria-label={pilotSearch[locale].area} className="mt-1 flex flex-wrap justify-center gap-x-4">
+              {["Sevierville", "Knoxville", "Gatlinburg"].map(city => <Link key={city} href={browseHref(locale, { location: city })} className="focus-ring inline-flex min-h-11 items-center rounded-lg px-1 font-bold text-deep underline underline-offset-4">{city}</Link>)}
+            </nav>
+          </div>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href={browseHref(locale)} className="focus-ring inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-garden px-5 font-bold">{t.browseAll}</Link>
             <Link href="/sell" className="focus-ring inline-flex min-h-12 items-center justify-center rounded-xl bg-garden px-5 font-bold text-white">{t.post}</Link>

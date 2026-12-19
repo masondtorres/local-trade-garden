@@ -6,6 +6,7 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const name = cleanText(body.name, 40);
   if (!ALLOWED.has(name)) return NextResponse.json({ ok: false }, { status: 400 });
-  await mutateStore((store) => { store.events.push({ name, at: nowIso(), meta: cleanText(body.meta, 80) }); if (store.events.length > 2000) store.events = store.events.slice(-1500); });
+  const meta = name === "search" || name === "location_search" ? "" : cleanText(body.meta, 80);
+  await mutateStore((store) => { store.events.push({ name, at: nowIso(), meta }); if (store.events.length > 2000) store.events = store.events.slice(-1500); });
   return NextResponse.json({ ok: true });
 }
