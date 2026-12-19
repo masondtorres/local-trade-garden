@@ -4,6 +4,8 @@ import { CATEGORIES } from "@/lib/catalog";
 import { isPublicListing } from "@/lib/listings";
 import { loadStore } from "@/lib/store";
 
+import { homeHref, languages } from "@/lib/locales";
+
 const routes = ["", "/browse", "/how-it-works", "/guidelines", "/safety", "/faq", "/contact", "/pricing", "/terms", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -13,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sellerIds = [...new Set(listings.map((listing) => listing.sellerId))];
 
   return [
+    ...languages.filter(l => l !== "en").map(l => ({ url: `${siteUrl}${homeHref(l)}`, changeFrequency: "weekly" as const, priority: 0.8 })),
     ...routes.map((route) => ({
       url: `${siteUrl}${route}`,
       changeFrequency: "weekly" as const,
