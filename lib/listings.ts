@@ -4,7 +4,7 @@ import { haversineMiles, isExpired } from "@/lib/utils";
 import type { Listing } from "@/lib/types";
 
 function normalizeSearchText(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
 export function publicListingStatus(listing: Listing) {

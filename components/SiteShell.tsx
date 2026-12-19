@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Flower2, Menu } from "lucide-react";
 import { email, footerLinks, navLinks, promiseLine } from "@/content/site";
 
-import { browseHref, copy, homeHref, languageNames, languages, tags, type Locale } from "@/lib/locales";
+import { browseHref, copy, homeHref, languageNames, languages, skipLabels, tags, type Locale } from "@/lib/locales";
 function translatedLink(href: string, label: string, locale: Locale) {
   const t = copy[locale];
   return ({"/":t.home,"/browse":t.browse,"/sell":t.sell,"/how-it-works":t.how,"/guidelines":t.guidelines,"/safety":t.safety,"/faq":t.faq,"/contact":t.contact,"/pricing":t.pricing,"/terms":t.terms,"/privacy":t.privacy,"/account":t.account,"/login":t.login} as Record<string, string>)[href] ?? label;
@@ -22,14 +22,14 @@ export function Header({ locale = "en", search }: { locale?: Locale; search?: Re
           </span>
           <span className="font-display text-base font-bold text-garden sm:text-lg">Local Trade Garden</span>
         </Link>
-        <nav className="hidden items-center gap-5 text-sm font-bold md:flex" aria-label={t.main}>
+        <nav className="hidden items-center gap-5 text-sm font-bold lg:flex" aria-label={t.main}>
           {desktopLinks.map((link) => (
             <Link key={link.href} href={localLink(link.href, locale)} className="focus-ring rounded-full py-2 hover:text-garden">{translatedLink(link.href, link.label, locale)}</Link>
           ))}
           <Link href="/account" className="focus-ring rounded-full py-2 hover:text-garden">{t.account}</Link>
           <Link href="/sell" className="focus-ring rounded-full bg-garden px-4 py-2 text-white">{t.sell}</Link>
         </nav>
-        <details className="relative md:hidden">
+        <details className="relative lg:hidden">
           <summary className="focus-ring flex min-h-11 list-none items-center gap-2 rounded-full border border-borderwarm bg-card px-4 text-sm font-bold">
             <Menu size={18} aria-hidden="true" />{t.menu}
           </summary>
@@ -78,8 +78,11 @@ export function Footer({ locale = "en" }: { locale?: Locale } = {}) {
 export function SiteShell({ children, locale = "en", search }: { children: React.ReactNode; locale?: Locale; search?: Record<string, string> }) {
   return (
     <div lang={tags[locale]}>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-card focus:px-4 focus:py-3 focus:text-deep focus-ring">
+        {skipLabels[locale]}
+      </a>
       <Header locale={locale} search={search} />
-      <main>
+      <main id="main-content" tabIndex={-1} className="scroll-mt-36">
         {locale === "en" ? null : <p className="mx-auto max-w-6xl px-4 pt-3 text-sm text-muted sm:px-6">{copy[locale].note}</p>}
         {children}
       </main>
