@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Flower2, Menu } from "lucide-react";
+import { ChevronDown, Flower2, Globe2, Menu } from "lucide-react";
 import { email, footerLinks, navLinks, promiseLine } from "@/content/site";
 
 import { browseHref, copy, homeHref, languageNames, languages, tags, type Locale } from "@/lib/locales";
@@ -12,43 +12,42 @@ function localLink(href: string, locale: Locale) {
 }
 export function Header({ locale = "en", search }: { locale?: Locale; search?: Record<string, string> } = {}) {
   const t = copy[locale];
-  const desktopLinks = navLinks.filter((link) => link.href !== "/sell");
+
   return (
     <header className="site-header sticky top-0 z-50 border-b border-borderwarm px-4 py-3 backdrop-blur sm:px-6">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <Link href={homeHref(locale)} className="focus-ring flex min-h-11 items-center gap-2 rounded-full">
-          <span className="flex size-10 items-center justify-center rounded-full bg-garden text-white">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-garden text-white">
             <Flower2 aria-hidden="true" size={20} />
           </span>
           <span className="font-display text-base font-bold text-garden sm:text-lg">Local Trade Garden</span>
         </Link>
-        <nav className="hidden items-center gap-5 text-sm font-bold md:flex" aria-label={t.main}>
-          {desktopLinks.map((link) => (
-            <Link key={link.href} href={localLink(link.href, locale)} className="focus-ring rounded-full py-2 hover:text-garden">{translatedLink(link.href, link.label, locale)}</Link>
-          ))}
-          <Link href="/account" className="focus-ring rounded-full py-2 hover:text-garden">{t.account}</Link>
-          <Link href="/sell" className="focus-ring rounded-full bg-garden px-4 py-2 text-white">{t.sell}</Link>
-        </nav>
-        <details className="relative md:hidden">
-          <summary className="focus-ring flex min-h-11 list-none items-center gap-2 rounded-full border border-borderwarm bg-card px-4 text-sm font-bold">
-            <Menu size={18} aria-hidden="true" />{t.menu}
-          </summary>
-          <nav className="absolute right-0 mt-3 grid w-56 gap-1 rounded-2xl border border-borderwarm bg-card p-3 shadow-soft">
-            {[...navLinks, { href: "/account", label: "Account" }, { href: "/login", label: "Sign in" }].map((link) => (
-              <Link key={link.href} href={localLink(link.href, locale)} className="focus-ring min-h-11 rounded-xl px-3 py-3 font-bold">{translatedLink(link.href, link.label, locale)}</Link>
-            ))}
-          </nav>
-        </details>
+        <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
+          <details className="relative" name="ltg-header-controls">
+            <summary className="focus-ring flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-deep bg-deep px-3.5 text-sm font-bold text-white [&::-webkit-details-marker]:hidden">
+              <Menu size={18} aria-hidden="true" />{t.menu}<ChevronDown size={14} aria-hidden="true" />
+            </summary>
+            <nav aria-label={t.main} className="absolute left-0 z-10 mt-2 grid w-56 max-w-[calc(100vw-2rem)] gap-1 rounded-2xl border border-borderwarm bg-card p-2 shadow-soft sm:left-auto sm:right-0">
+              {[...navLinks, { href: "/account", label: "Account" }, { href: "/login", label: "Sign in" }].map((link) => (
+                <Link key={link.href} href={localLink(link.href, locale)} className="focus-ring min-h-11 rounded-xl px-3 py-3 text-sm font-bold hover:bg-[#e7f1e5]">{translatedLink(link.href, link.label, locale)}</Link>
+              ))}
+            </nav>
+          </details>
+          <details className="relative" name="ltg-header-controls">
+            <summary className="focus-ring flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-[#95502f] bg-[#fff1d6] px-3.5 text-sm font-bold text-[#62351f] [&::-webkit-details-marker]:hidden">
+              <Globe2 size={17} aria-hidden="true" />{t.language}<ChevronDown size={14} aria-hidden="true" />
+            </summary>
+            <nav aria-label={t.language} className="absolute right-0 z-10 mt-2 grid w-56 max-w-[calc(100vw-2rem)] gap-1 rounded-2xl border border-borderwarm bg-card p-2 shadow-soft">
+              {languages.map((l) => (
+                <Link key={l} href={search ? browseHref(l, search) : homeHref(l)} hrefLang={tags[l]} lang={tags[l]} aria-current={l === locale ? "page" : undefined}
+                  className={`focus-ring flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-bold ${l === locale ? "bg-deep text-white" : "text-deep hover:bg-[#e7f1e5]"}`}>
+                  <span>{languageNames[l]}</span><span aria-hidden="true" className="text-xs">{l.toUpperCase()}</span>
+                </Link>
+              ))}
+            </nav>
+          </details>
+        </div>
       </div>
-      <nav aria-label={t.language} className="mx-auto mt-3 flex max-w-6xl flex-wrap items-center justify-start gap-1.5 border-t border-borderwarm pt-2 sm:justify-end">
-        <span aria-hidden="true" className="mr-1 text-xs font-bold uppercase tracking-wide text-muted">{t.language}</span>
-        {languages.map((l) => (
-          <Link key={l} href={search ? browseHref(l, search) : homeHref(l)} hrefLang={tags[l]} lang={tags[l]} aria-label={languageNames[l]} aria-current={l === locale ? "page" : undefined}
-            className={`focus-ring inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-2.5 text-xs font-bold ${l === locale ? "border-deep bg-deep text-white" : "border-borderwarm bg-card text-deep"}`}>
-            {l.toUpperCase()}
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }
