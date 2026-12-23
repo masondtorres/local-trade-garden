@@ -29,6 +29,10 @@ export async function HomePageContent({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+      <nav aria-label={locale === "es" ? "Recursos gratuitos" : locale === "en" ? "Free resources" : t.how} className="mx-auto max-w-6xl px-4 pt-5 sm:px-6 flex flex-wrap gap-3">
+        <Link href="/how-it-works" className="focus-ring inline-flex min-h-11 items-center rounded-xl border border-borderwarm px-4 py-2 font-bold">{t.how}{locale !== "en" && <span lang="en" className="ml-2 text-sm font-normal">(English)</span>}</Link>
+        <Link href="/safety" className="focus-ring inline-flex min-h-11 items-center rounded-xl border border-borderwarm px-4 py-2 font-bold">{t.safety}{locale !== "en" && <span lang="en" className="ml-2 text-sm font-normal">(English)</span>}</Link>
+      </nav>
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <h2 className="font-display text-2xl font-bold">{t.byCategory}</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
