@@ -63,12 +63,13 @@ export function Footer({ locale = "en" }: { locale?: Locale } = {}) {
           <p className="mt-2 font-bold">{locale === "en" ? promiseLine : t.promise}</p>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted">{t.smallPrint}</p>
           <p className="mt-3 text-sm"><a className="underline" href={`mailto:${email}`}>{email}</a></p>
-          <p className="mt-4 text-sm text-muted">© 2026 Local Trade Garden</p>
+          <p className="mt-4 text-sm text-muted">© 2027 Local Trade Garden</p>
         </div>
         <nav className="grid gap-2 sm:grid-cols-2">
           {footerLinks.map((link) => (
             <Link key={link.href} href={localLink(link.href, locale)} className="focus-ring min-h-11 rounded-xl px-2 py-2 text-sm font-bold">{translatedLink(link.href, link.label, locale)}</Link>
           ))}
+          <a href="https://vols4vets.com/" className="focus-ring min-h-11 rounded-xl px-2 py-2 text-sm font-bold">Vols4Vets</a>
         </nav>
       </div>
     </footer>
