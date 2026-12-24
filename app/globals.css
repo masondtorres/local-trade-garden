@@ -3,17 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --color-oat: #f7f1e6;
-  --color-card: #fffdf7;
-  --color-charcoal: #1f2a24;
-  --color-garden: #2f6b3f;
-  --color-deep-garden: #1f4d2e;
-  --color-copper: #b85c38;
-  --color-border: #d8e0cf;
-  --color-muted: #687066;
-  --color-linen: #fff1d6;
+  /* White neutrals and berry ink are intentional; do not reintroduce cream or template green. */
+  --color-oat: #FFFFFF;
+  --color-card: #FFFFFF;
+  --color-charcoal: #202733;
+  --color-garden: #852B52;
+  --color-deep-garden: #541936;
+  --color-copper: #963B57;
+  --color-border: #D8DDE5;
+  --color-muted: #4B5563;
+  --color-linen: #F3F5F8;
   --accent: var(--color-garden);
-  --accent-tint: #e7f1e5;
+  --accent-tint: #F7EEF2;
   color: var(--color-charcoal);
   background: var(--color-oat);
   scroll-behavior: smooth;
@@ -26,13 +27,7 @@
 body {
   margin: 0;
   overflow-x: hidden;
-  background-color: var(--color-oat);
-  background:
-    radial-gradient(circle at 6% 4%, rgba(255, 253, 247, 0.85), transparent 24rem),
-    radial-gradient(circle at 92% 10%, rgba(231, 241, 229, 0.95), transparent 26rem),
-    linear-gradient(180deg, var(--color-oat) 0%, var(--color-oat) 100%);
-  background-attachment: fixed;
-  background-color: var(--color-oat);
+  background: #FFFFFF;
   color: var(--color-charcoal);
   font-size: 17px;
 }
@@ -55,54 +50,46 @@ textarea {
 .market-line {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(184, 92, 56, 0.18) 0,
-    rgba(184, 92, 56, 0.18) 14px,
+    rgba(133, 43, 82, 0.15) 0,
+    rgba(133, 43, 82, 0.15) 14px,
     transparent 14px,
     transparent 28px
   );
 }
 
 .paper-panel {
-  background:
-    linear-gradient(135deg, rgba(255, 253, 247, 0.9), rgba(255, 241, 214, 0.72)),
-    repeating-linear-gradient(
-      0deg,
-      rgba(31, 77, 46, 0.02) 0,
-      rgba(31, 77, 46, 0.02) 1px,
-      transparent 1px,
-      transparent 13px
-    );
+  background: #FFFFFF;
 }
 
 .category-food,
 .category-early {
-  --accent: #2f6b3f;
-  --accent-tint: #e7f1e5;
+  --accent: #852B52;
+  --accent-tint: #F7EEF2;
 }
 
 .category-handmade {
-  --accent: #b85c38;
-  --accent-tint: #f7e8e0;
+  --accent: #963B57;
+  --accent-tint: #F7EEF2;
 }
 
 .category-repairs {
-  --accent: #355c6b;
-  --accent-tint: #e4eef2;
+  --accent: #245A84;
+  --accent-tint: #EDF4FB;
 }
 
 .category-skills {
-  --accent: #4c5f9e;
-  --accent-tint: #e8ebf7;
+  --accent: #4B3D91;
+  --accent-tint: #F0EEFA;
 }
 
 .category-work {
-  --accent: #a66a00;
-  --accent-tint: #fff1d6;
+  --accent: #805410;
+  --accent-tint: #F3F5F8;
 }
 
 .category-partners {
-  --accent: #6b4b3e;
-  --accent-tint: #f0e6da;
+  --accent: #541936;
+  --accent-tint: #F7EEF2;
 }
 
 .category-safety {
@@ -123,23 +110,21 @@ textarea {
 .utility-link-card,
 .info-card {
   position: relative;
-  background:
-    linear-gradient(180deg, rgba(255, 253, 247, 0.36), rgba(255, 253, 247, 0.58)),
-    var(--accent-tint);
+  background: #FFFFFF;
   border-left: 6px solid var(--accent);
-  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: 0 4px 14px rgba(32, 39, 51, 0.07);
 }
 
 .category-card:hover,
 .utility-link-card:hover {
   border-color: var(--accent);
-  box-shadow: 0 14px 28px color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow: 0 10px 24px rgba(32, 39, 51, 0.13);
   transform: translateY(-3px);
 }
 
 .category-icon,
 .info-card-icon {
-  background: color-mix(in srgb, var(--accent) 16%, var(--color-card));
+  background: color-mix(in srgb, var(--accent) 8%, #FFFFFF);
   border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
   color: var(--accent);
 }
@@ -162,18 +147,15 @@ textarea {
 
 .utility-hero,
 .page-hero {
-  background:
-    linear-gradient(180deg, rgba(255, 253, 247, 0.72), rgba(247, 241, 230, 0.35)),
-    linear-gradient(90deg, var(--accent-tint), rgba(255, 253, 247, 0.66) 58%, transparent);
+  background: #FFFFFF;
 }
 
 .utility-hero-panel,
 .page-hero-panel,
 .home-hero-panel {
   border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--color-border));
-  background:
-    linear-gradient(135deg, var(--color-card) 0%, #fbf5ea 64%, var(--color-oat) 100%);
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+  background: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(32, 39, 51, 0.09);
 }
 
 .utility-hero h1,
@@ -195,13 +177,11 @@ textarea {
 }
 
 .utility-section-muted {
-  background: color-mix(in srgb, var(--accent-tint) 52%, white);
+  background: #F6F7F9;
 }
 
 .home-hero {
-  background:
-    linear-gradient(180deg, rgba(255, 253, 247, 0.45), rgba(247, 241, 230, 0.9)),
-    radial-gradient(circle at 50% 0%, rgba(216, 224, 207, 0.82), transparent 34rem);
+  background: #FFFFFF;
 }
 
 .secondary-copper {
@@ -210,16 +190,15 @@ textarea {
 }
 
 .secondary-copper:hover {
-  background: #f7e8e0;
-  border-color: #b85c38;
-  color: #8f4328;
+  background: #F7EEF2;
+  border-color: #963B57;
+  color: #541936;
 }
 
 .before-trade-panel {
   border: 1px solid var(--color-border);
-  background:
-    linear-gradient(135deg, var(--color-card), #fbf5ea);
-  box-shadow: 5px 5px 0 rgba(31, 77, 46, 0.1);
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(32, 39, 51, 0.08);
 }
 
 .before-trade-link {
@@ -233,13 +212,13 @@ textarea {
 }
 
 .before-trade-trade {
-  border-color: #2f6b3f;
-  color: #2f6b3f;
+  border-color: #852B52;
+  color: #852B52;
 }
 
 .before-trade-pilot {
-  border-color: #b85c38;
-  color: #6b4b3e;
+  border-color: #963B57;
+  color: #541936;
 }
 
 .before-trade-link:hover {
@@ -247,5 +226,5 @@ textarea {
 }
 
 .site-header {
-  background: rgba(255, 253, 247, 0.96);
+  background: #FFFFFF;
 }
