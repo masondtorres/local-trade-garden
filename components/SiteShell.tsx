@@ -3,6 +3,8 @@ import { Flower2, Menu } from "lucide-react";
 import { email, footerLinks, navLinks, promiseLine } from "@/content/site";
 
 import { browseHref, copy, homeHref, languageNames, languages, tags, type Locale } from "@/lib/locales";
+const networkLinks=[["Smoky Insider","https://smokyinsider.com/"],["HikeSmoky","https://hikesmoky.com/"],["Coal Bucket Whiskey","https://coalbucketwhiskey.com/"],["Vols4Vets","https://vols4vets.com/"],["GT Playbook","https://gtplaybook.com/"],["Towers Books","https://towersbooks.com/"],["Mason D. Torres","https://masondtorres.com/"],["Local Trade Garden","https://localtradegarden.com/"]];
+const networkLabels={en:["Our Websites","Veterans","Free Resources"],es:["Nuestros sitios","Veteranos","Recursos gratuitos"],de:["Unsere Websites","Veteranen","Kostenlose Ressourcen"],"pt-br":["Nossos sites","Veteranos","Recursos gratuitos"],fr:["Nos sites","Anciens combattants","Ressources gratuites"]};
 function translatedLink(href: string, label: string, locale: Locale) {
   const t = copy[locale];
   return ({"/":t.home,"/browse":t.browse,"/sell":t.sell,"/how-it-works":t.how,"/guidelines":t.guidelines,"/safety":t.safety,"/faq":t.faq,"/contact":t.contact,"/pricing":t.pricing,"/terms":t.terms,"/privacy":t.privacy,"/account":t.account,"/login":t.login} as Record<string, string>)[href] ?? label;
@@ -12,9 +14,14 @@ function localLink(href: string, locale: Locale) {
 }
 export function Header({ locale = "en", search }: { locale?: Locale; search?: Record<string, string> } = {}) {
   const t = copy[locale];
+  const network=networkLabels[locale] ?? networkLabels.en;
   const desktopLinks = navLinks.filter((link) => link.href !== "/sell");
   return (
     <header className="site-header sticky top-0 z-50 border-b border-borderwarm px-4 py-3 backdrop-blur sm:px-6">
+      <nav aria-label={network[0]} className="mx-auto max-w-6xl" style={{display:"flex",alignItems:"center",gap:"10px",flexWrap:"wrap",marginBottom:"6px",fontSize:"14px",fontWeight:700}}>
+        <details style={{position:"relative"}}><summary className="focus-ring" style={{cursor:"pointer",minHeight:"44px",display:"flex",alignItems:"center",gap:"6px",padding:"6px 10px"}}>{network[0]} <span aria-hidden="true">⌄</span></summary><div style={{position:"absolute",top:"100%",left:0,zIndex:70,width:"min(260px,calc(100vw - 40px))",maxHeight:"45vh",overflowY:"auto",background:"#fff",border:"1px solid currentColor",borderRadius:"8px",boxShadow:"0 8px 24px #0002",padding:"4px"}}>{networkLinks.map(([name,url])=><a key={url} href={url} className="focus-ring" aria-current={name==="Local Trade Garden"?"page":undefined} style={{...{display:"flex",alignItems:"center",minHeight:"44px",padding:"6px 10px",textDecoration:"none"},background:name==="Local Trade Garden"?"#F7EEF2":undefined}}>{name}</a>)}</div></details>
+        <a className="focus-ring" href="https://vols4vets.com/" style={{display:"flex",alignItems:"center",minHeight:"44px",padding:"6px 10px",textDecoration:"none"}}>{network[1]}</a><a className="focus-ring" href="https://towersbooks.com/resources" style={{display:"flex",alignItems:"center",minHeight:"44px",padding:"6px 10px",textDecoration:"none"}}>{network[2]}</a>
+      </nav>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
         <Link href={homeHref(locale)} className="focus-ring flex min-h-11 items-center gap-2 rounded-full">
           <span className="flex size-10 items-center justify-center rounded-full bg-garden text-white">
