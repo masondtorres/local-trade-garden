@@ -49,7 +49,7 @@ export function Header({ locale = "en", search }: { locale?: Locale; search?: Re
       </div>
       <nav aria-label={t.language} className="mx-auto mt-3 flex max-w-6xl flex-wrap items-center justify-start gap-1.5 border-t border-borderwarm pt-2 sm:justify-end">
         <span aria-hidden="true" className="mr-1 text-xs font-bold uppercase tracking-wide text-muted">{t.language}</span>
-        {languages.map((l) => (
+        {languages.filter((l) => l === "en" || l === "es").map((l) => (
           <Link key={l} href={search ? browseHref(l, search) : homeHref(l)} hrefLang={tags[l]} lang={tags[l]} aria-label={languageNames[l]} aria-current={l === locale ? "page" : undefined}
             className={`focus-ring inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-2.5 text-xs font-bold ${l === locale ? "border-deep bg-deep text-white" : "border-borderwarm bg-card text-deep"}`}>
             {l.toUpperCase()}
