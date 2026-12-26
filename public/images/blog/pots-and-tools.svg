@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Garden pots, seed tray and trowel</title>
+  <desc id="desc">An original editorial illustration of reusable garden goods, not a photograph.</desc>
+  <rect width="1200" height="720" fill="#F6F7F9"/>
+  <path d="M0 548H1200V720H0z" fill="#ECE7E2"/>
+  <path d="M0 548H1200" fill="none" stroke="#D2C7BD" stroke-width="4"/>
+  <path d="M60 614h1065M118 657h985" stroke="#D8CDC2" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#49392E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="320" cy="573" rx="202" ry="33" fill="#B9ABA2" stroke="none" opacity=".45"/>
+    <path d="M175 288h270l-27 221c-2 24-19 40-43 40H246c-25 0-42-16-45-41z" fill="#BB6244"/>
+    <path d="M188 301l25 204q4 29 32 29h35l-25-233z" fill="#D58C67" stroke="none"/>
+    <path d="M160 267q0-14 15-14h269q16 0 16 15v42H160z" fill="#E2A483"/>
+    <ellipse cx="310" cy="255" rx="151" ry="30" fill="#F1C4A5"/>
+    <ellipse cx="310" cy="256" rx="122" ry="16" fill="#694638"/>
+    <path d="M218 352l13 135M396 352l-13 135" fill="none" stroke="#9C4D36" stroke-width="4"/>
+    <ellipse cx="510" cy="581" rx="137" ry="26" fill="#B9ABA2" stroke="none" opacity=".4"/>
+    <path d="M405 403h205l-19 136c-2 19-15 31-36 31h-93q-30 0-34-29z" fill="#C77858"/>
+    <path d="M415 412l23 124q5 21 23 21h31l-17-145z" fill="#E0A184" stroke="none"/>
+    <path d="M394 391q0-12 12-12h203q14 0 14 13v29H394z" fill="#E9AA87"/>
+    <ellipse cx="508" cy="380" rx="116" ry="23" fill="#F0C5A5"/>
+    <ellipse cx="508" cy="381" rx="90" ry="11" fill="#6A4534"/>
+    <ellipse cx="837" cy="584" rx="235" ry="29" fill="#B9ABA2" stroke="none" opacity=".4"/>
+    <path d="M652 439l351-23 57 88-18 57-369 23-42-87z" fill="#58616B"/>
+    <path d="M652 439l351-23 57 88-387 28-42-35z" fill="#C4CBD1"/>
+    <path d="M680 451l83-6 31 47-89 6zM779 444l86-6 33 47-91 7zM882 436l85-6 34 47-89 7z" fill="#3E4650" stroke-width="5"/>
+    <path d="M701 503l95-7 17 27-98 7zM813 495l94-7 18 27-96 7zM924 487l91-7 20 26-96 7z" fill="#3E4650" stroke-width="5"/>
+    <path d="M674 532v40M1048 506l-5 47" fill="none" stroke="#626D75" stroke-width="5"/>
+    <g transform="rotate(25 797 228)">
+      <path d="M804 154c-14-13-38-13-50 1l-7 13 79 137 31-18-45-127c-2-3-4-5-8-6z" fill="#9A563E"/>
+      <path d="M760 164q18-17 35 1l54 123" fill="none" stroke="#D2906D" stroke-width="9"/>
+      <path d="M856 288l20 33-28 16-21-32z" fill="#8D9AA4"/>
+      <path d="M876 321q27 19 63 9c11 47 5 95-24 144-53-20-84-52-105-101l38-36z" fill="#B8C5CD"/>
+      <path d="M870 348q7 53 44 112" fill="none" stroke="#758896" stroke-width="5"/>
+    </g>
+  </g>
+</svg>
