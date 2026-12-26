@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/content/site";
+import { blogAlternates, blogIndexPath, blogPostPath, blogPosts, type BlogLocale } from "@/content/blog";
 import { CATEGORIES } from "@/lib/catalog";
 import { isPublicListing } from "@/lib/listings";
 import { loadStore } from "@/lib/store";
@@ -24,6 +25,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: route === "" ? 1 : 0.7,
     })),
+    ...(["en", "es"] as const satisfies readonly BlogLocale[]).flatMap(locale => [
+      {
+        url: `${siteUrl}${blogIndexPath(locale)}`,
+        changeFrequency: "weekly" as const,
+        alternates: { languages: Object.fromEntries(Object.entries(blogAlternates(locale).languages).map(([language, path]) => [language, siteUrl + path])) },
+      },
+      ...blogPosts.map(post => ({
+        url: `${siteUrl}${blogPostPath(locale, post)}`,
+        lastModified: new Date(post.date),
+        changeFrequency: "monthly" as const,
+        alternates: { languages: Object.fromEntries(Object.entries(blogAlternates(locale, post).languages).map(([language, path]) => [language, siteUrl + path])) },
+      })),
+    ]),
     ...CATEGORIES.filter((category) => activeCategories.has(category.slug)).map((category) => ({
       url: `${siteUrl}/c/${category.slug}`,
       changeFrequency: "daily" as const,

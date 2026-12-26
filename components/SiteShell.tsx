@@ -73,6 +73,7 @@ export function Footer({ locale = "en" }: { locale?: Locale } = {}) {
           <p className="mt-4 text-sm text-muted">© 2026 Local Trade Garden</p>
         </div>
         <nav className="grid gap-2 sm:grid-cols-2">
+          <Link href={locale === "es" ? "/es/blog" : "/blog"} className="focus-ring min-h-11 rounded-xl px-2 py-2 text-sm font-bold">{locale === "es" ? "Blog" : locale === "en" ? "Blog" : "Blog (English)"}</Link>
           {footerLinks.map((link) => (
             <Link key={link.href} href={localLink(link.href, locale)} className="focus-ring min-h-11 rounded-xl px-2 py-2 text-sm font-bold">{translatedLink(link.href, link.label, locale)}</Link>
           ))}
