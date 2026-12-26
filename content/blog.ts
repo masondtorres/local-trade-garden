@@ -14,8 +14,8 @@ export const blogPosts = [
   {
     slug: { en: "before-you-toss-it", es: "antes-de-tirarlo" },
     date: "2026-12-26",
-    image: "/images/blog/pots-and-tools.svg",
-    socialImage: "/images/blog/pots-and-tools.png",
+    image: "/images/blog/stacked-terracotta-pots.jpg",
+    photo: { photographer: "Anna Khomutova", source: "https://www.pexels.com/photo/vertical-shot-of-pile-of-ceramic-flower-pots-5780833/", license: "https://www.pexels.com/license/" },
     source: { name: "Keep Sevier Beautiful", url: "https://keepsevierbeautiful.org/waste-reduction-amp-recycling" },
     en: {
       title: "Before you toss it, see if a neighbor needs it",
@@ -31,7 +31,7 @@ export const blogPosts = [
         "Browse or post on Local Trade Garden. Agree on the exchange directly with the other person, and choose a sensible public meeting place when practical.",
       ],
       closing: "Someone's spare tray could become another family's first tomato plant. There is no need to buy something new when a usable item already exists nearby.",
-      imageAlt: "Digital illustration of two terracotta pots, an empty seed tray and a hand trowel on a workbench.",
+      imageAlt: "Several empty terracotta garden pots stacked together.",
     },
     es: {
       title: "Antes de tirarlo, piensa si un vecino lo necesita",
@@ -47,14 +47,14 @@ export const blogPosts = [
         "Explora o publica en Local Trade Garden. Acuerda el intercambio directamente con la otra persona y, si es posible, elige un lugar público adecuado para encontrarse.",
       ],
       closing: "Una bandeja que te sobra puede servir para que otra familia cultive su primera tomatera. No hace falta comprar algo nuevo cuando cerca de casa ya hay un objeto que se puede aprovechar.",
-      imageAlt: "Ilustración digital de dos macetas de terracota, una bandeja de semillero vacía y una palita sobre una mesa de trabajo.",
+      imageAlt: "Varias macetas vacías de terracota, apiladas unas sobre otras.",
     },
   },
 ] satisfies Array<{
   slug: Record<BlogLocale, string>;
   date: string;
   image: string;
-  socialImage: string;
+  photo: { photographer: string; source: string; license: string };
   source: { name: string; url: string };
   en: LocalizedText;
   es: LocalizedText;

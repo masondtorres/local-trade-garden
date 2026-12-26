@@ -22,14 +22,10 @@ export function blogPostMetadata(locale: BlogLocale, post: BlogPost): Metadata {
       description: text.excerpt,
       type: "article",
       publishedTime: post.date,
-      images: [{ url: post.socialImage, width: 1200, height: 720, alt: text.imageAlt }],
+      images: [{ url: post.image, width: 1200, height: 720, alt: text.imageAlt }],
     },
   };
 }
-const captions = {
-  en: "AI-assisted original editorial illustration, not a photograph. Local Trade Garden.",
-  es: "Ilustración editorial original elaborada con ayuda de IA; no es una fotografía. Local Trade Garden.",
-};
 function DateLabel({ date, locale }: { date: string; locale: BlogLocale }) {
   return <time dateTime={date}>{new Intl.DateTimeFormat(locale === "es" ? "es-US" : "en-US", {
     dateStyle: "long", timeZone: "UTC",
@@ -40,7 +36,12 @@ function BlogPicture({ post, locale, priority = false }: { post: BlogPost; local
     <figure className="m-0">
       <Image src={post.image} alt={post[locale].imageAlt} width={1200} height={720}
         className="block h-auto w-full rounded-xl border border-borderwarm bg-white" unoptimized priority={priority} />
-      <figcaption className="mt-2 text-sm leading-6 text-muted">{captions[locale]}</figcaption>
+      <figcaption className="mt-2 text-sm leading-6 text-muted">
+        {locale === "es" ? "Foto ilustrativa: " : "Illustrative photo: "}
+        <a href={post.photo.source} className="focus-ring underline">{post.photo.photographer}/Pexels</a>
+        {" · "}<a href={post.photo.license} className="focus-ring underline">{locale === "es" ? "Licencia" : "License"}</a>.
+        {locale === "es" ? " Los objetos no forman parte de ningún anuncio." : " Items are not a listing."}
+      </figcaption>
     </figure>
   );
 }
